@@ -2,6 +2,7 @@ name: ci
 
 on:
   pull_request:
+  workflow_dispatch: # manual re-run (e.g. after a change in the shared .github workflows)
     paths-ignore: ["**.md", "docs/**"]
   push:
     branches: [main]

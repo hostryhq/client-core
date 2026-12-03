@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Covers pnpm (pnpm-lock.yaml is read by the npm ecosystem).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kolkata
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+  # Also keeps the hostryhq/.github reusable-workflow pins in ci.yml current (needs release tags there).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kolkata
+    groups:
+      actions:
+        patterns: ["*"]

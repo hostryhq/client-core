@@ -2,11 +2,11 @@ name: ci
 
 on:
   pull_request:
-  workflow_dispatch: # manual re-run (e.g. after a change in the shared .github workflows)
     paths-ignore: ["**.md", "docs/**"]
   push:
     branches: [main]
     paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch: # manual re-run (e.g. after a change in the shared .github workflows)
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
